@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant - Floating Layout</title>
+    <!-- Link to the main stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Main Background & Wrapper -->
+    <div class="app-background">
+        <!-- Optional ambient glowing orbs behind the frosted glass can be added via CSS -->
+        <div class="ambient-glow glow-1"></div>
+        <div class="ambient-glow glow-2"></div>
+    </div>
+
+    <div class="app-layout">
+
+        <!-- Left Orbiting Panel: Categories -->
+        <aside class="floating-sidebar panel-glass">
+            <div class="sidebar-header">
+                <h2>Chat History</h2>
+            </div>
+            <div class="chat-categories-list" id="chat-categories-list">
+                <!-- Categories dynamically injected here -->
+            </div>
+        </aside>
+
+        <!-- Central Hero Element: Main Chat Card -->
+        <main class="chat-card panel-glass glow-border-orange">
+            <header class="chat-header">
+                <div class="header-info">
+                    <div class="header-icon">
+                        <!-- AI/Robot Icon Placeholder -->
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="var(--accent-orange)">
+                            <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a3 3 0 0 1 3 3v2h2v4h-2v1a3 3 0 0 1-3 3h-1v1.27a2 2 0 1 1-2 0V20h-1a3 3 0 0 1-3-3v-1H6v-4H4v-2h2a3 3 0 0 1 3-3h1V5.73A2 2 0 1 1 12 2zm-2 9a1 1 0 0 0-1 1v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-1-1zm4 0a1 1 0 0 0-1 1v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-1-1z"></path>
+                        </svg>
+                    </div>
+                    <div class="header-text">
+                        <h1 class="chat-title">AI Assistant</h1>
+                        <p class="chat-subtitle">Always here to help</p>
+                    </div>
+                </div>
+                <!-- Online Status -->
+                <div class="header-status">
+                    <span class="status-text">Online</span>
+                    <span class="online-dot"></span>
+                </div>
+            </header>
+
+            <div class="chat-window" id="chat-window">
+                <div class="system-message">
+                    Welcome, Hashim! Please configure your settings to start tracking your chats.
+                </div>
+                <!-- Messages appended here -->
+            </div>
+
+            <footer class="chat-input-area">
+                <form id="chat-form" class="chat-form">
+                    <textarea id="message-input" placeholder="Type your message..." rows="1" class="message-input"></textarea>
+                    <button type="submit" id="send-btn" class="send-btn action-btn">
+                        <!-- Paper plane icon -->
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                        </svg>
+                    </button>
+                </form>
+            </footer>
+        </main>
+
+        <!-- Right/Top Orbiting Elements: Utilities -->
+        <aside class="floating-utilities">
+            <div class="utility-card panel-glass">
+                <h3>Settings & Tools</h3>
+                
+                <div class="utility-group">
+                    <label>API Key</label>
+                    <div class="input-row">
+                        <input type="password" id="api-key-input" placeholder="OpenAI Key" class="utility-input" autocomplete="off">
+                        <button id="save-key-btn" class="utility-btn">Save</button>
+                    </div>
+                </div>
+                
+                <div class="utility-group">
+                    <label>Text Model</label>
+                    <select id="model-selector" class="utility-select">
+                        <option value="gpt-4o-mini">gpt-4o-mini</option>
+                        <option value="gpt-4o">gpt-4o</option>
+                    </select>
+                </div>
+
+                <div class="utility-group">
+                    <label>Image Model</label>
+                    <select id="image-model-selector" class="utility-select">
+                        <option value="dall-e-3">dall-e-3</option>
+                        <option value="dall-e-2">dall-e-2</option>
+                    </select>
+                </div>
+
+                <div class="utility-actions">
+                    <button id="summarize-btn" class="utility-btn primary-utility" disabled>Summarize Chat</button>
+                    <button id="lecture-btn" class="utility-btn primary-utility" disabled>Generate Lecture</button>
+                    <button id="new-chat-btn" class="utility-btn glow-text-orange">+ New Chat</button>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Link to the main Vanilla JS application logic -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
